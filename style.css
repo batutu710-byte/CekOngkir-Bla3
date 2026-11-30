@@ -1,0 +1,178 @@
+/* ===== Warna tema terang (default) ===== */
+:root {
+    --bg-1: #e6efec;
+    --bg-2: #dde8ee;
+    --kotak: #fcfdfc;
+    --kotak-border: transparent;
+    --bayangan: rgba(74, 95, 97, 0.12);
+    --teks: #4a5f61;
+    --judul: #3d5a5b;
+    --teks-redup: #7f9395;
+    --input-bg: #f4f8f7;
+    --input-border: #d5e2e0;
+    --fokus: #8fb5b3;
+    --fokus-glow: rgba(143, 181, 179, 0.25);
+    --aksen: #4f7f80;
+    --aksen-hover: #426d6e;
+    --aksen-teks: #ffffff;
+    --hasil-bg: #eef5f4;
+    --hasil-teks: #3d5a5b;
+}
+
+/* ===== Warna tema malam ===== */
+:root[data-tema="malam"] {
+    --bg-1: #0f1720;
+    --bg-2: #151f2b;
+    --kotak: #1a2531;
+    --kotak-border: #243242;
+    --bayangan: rgba(0, 0, 0, 0.4);
+    --teks: #b8c4cc;
+    --judul: #d4dee5;
+    --teks-redup: #8394a1;
+    --input-bg: #212f3d;
+    --input-border: #2e4052;
+    --fokus: #5d9a9c;
+    --fokus-glow: rgba(93, 154, 156, 0.2);
+    --aksen: #3f7576;
+    --aksen-hover: #4a8688;
+    --aksen-teks: #eef4f5;
+    --hasil-bg: #1f2d3a;
+    --hasil-teks: #a9d1d2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    text-align: center;
+    color: var(--teks);
+    transition: background 0.4s, color 0.4s;
+}
+
+.kotak-ongkir {
+    background-color: var(--kotak);
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--kotak-border);
+    box-shadow: 0 8px 28px var(--bayangan);
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+/* ===== Tombol pilih tema ===== */
+.pilih-tema {
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    margin: 0 auto 24px;
+    padding: 4px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 999px;
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+.tema-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--teks-redup);
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.tema-btn:hover {
+    color: var(--judul);
+}
+
+.tema-btn.aktif {
+    background-color: var(--aksen);
+    color: var(--aksen-teks);
+}
+
+/* ===== Isi kotak ===== */
+.kotak-ongkir h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--judul);
+}
+
+.kotak-ongkir p {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--teks-redup);
+}
+
+select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--teks);
+    background-color: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.4s;
+}
+
+select:focus {
+    border-color: var(--fokus);
+    box-shadow: 0 0 0 4px var(--fokus-glow);
+}
+
+select option,
+select optgroup {
+    background-color: var(--input-bg);
+    color: var(--teks);
+}
+
+.btn-cek {
+    width: 100%;
+    padding: 12px 25px;
+    background-color: var(--aksen);
+    color: var(--aksen-teks);
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-cek:hover {
+    background-color: var(--aksen-hover);
+}
+
+.btn-cek:active {
+    transform: scale(0.98);
+}
+
+#hasilOngkir {
+    margin: 26px 0 0;
+    padding: 18px 16px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--hasil-teks);
+    background-color: var(--hasil-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    transition: background-color 0.4s, color 0.4s;
+}
